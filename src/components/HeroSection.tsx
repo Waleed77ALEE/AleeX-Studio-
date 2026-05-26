@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { Play, Pause, Sliders, Sparkles, Check, FileAudio, Video, Radio, Layers, MoveRight, Music } from 'lucide-react';
+import { Play, Pause, Sliders, Sparkles, Check, FileAudio, Video, Radio, Layers, MoveRight, Music, Mic } from 'lucide-react';
+import { ActivePage } from '../types';
 
 interface HeroSectionProps {
   isDarkMode: boolean;
   onOpenStudio: () => void;
-  onNavigate: (page: 'home' | 'tools' | 'workflow' | 'pricing' | 'dashboard' | 'use-cases') => void;
+  onNavigate: (page: ActivePage) => void;
 }
 
 export default function HeroSection({ isDarkMode, onOpenStudio, onNavigate }: HeroSectionProps) {
@@ -55,14 +56,14 @@ export default function HeroSection({ isDarkMode, onOpenStudio, onNavigate }: He
               </button>
 
               <button
-                onClick={() => onNavigate('pricing')}
-                className={`px-8 py-4.5 rounded-2xl font-bold tracking-wide text-center border transition-all active:scale-95 cursor-pointer ${
+                onClick={() => onNavigate('voice-changer')}
+                className={`px-8 py-4.5 rounded-2xl font-bold tracking-wide text-center border transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer ${
                   isDarkMode 
-                    ? 'border-slate-800 bg-slate-900/40 hover:bg-slate-850 hover:border-slate-700 text-slate-200' 
-                    : 'border-slate-250 bg-white hover:bg-slate-50 text-slate-700 shadow-sm'
+                    ? 'border-amber-500/30 bg-amber-550/10 hover:bg-amber-550/20 hover:border-amber-400 text-amber-400' 
+                    : 'border-amber-300 bg-amber-50 hover:bg-amber-100 text-[#D97706] shadow-xs'
                 }`}
               >
-                View Plans & Pricing
+                <Mic className="w-4 h-4 text-amber-500 animate-pulse" /> Try AI Voice Changer
               </button>
             </div>
 

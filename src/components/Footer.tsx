@@ -42,6 +42,7 @@ export default function Footer({ isDarkMode, onNavigate, openLegalModal }: Foote
 
   const quickLinks = [
     { label: 'AI separation Workspace', page: 'dashboard' as const },
+    { label: 'AI Voice Changer (New)', page: 'voice-changer' as const },
     { label: 'Platform Core Tools', page: 'tools' as const },
     { label: 'How It Works (HTDemix)', page: 'workflow' as const },
     { label: 'Use Cases', page: 'use-cases' as const },

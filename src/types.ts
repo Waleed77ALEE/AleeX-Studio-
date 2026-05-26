@@ -1,4 +1,4 @@
-export type ActivePage = 'home' | 'tools' | 'workflow' | 'dashboard' | 'use-cases';
+export type ActivePage = 'home' | 'tools' | 'workflow' | 'dashboard' | 'use-cases' | 'voice-changer';
 
 export type AudioFormat = 'wav' | 'flac' | 'mp3';
 

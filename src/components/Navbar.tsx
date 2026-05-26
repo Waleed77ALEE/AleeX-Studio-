@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sun, Moon, Music, Radio, Menu, X, Sparkles, Sliders } from 'lucide-react';
+import { Sun, Moon, Music, Radio, Menu, X, Sparkles, Sliders, Mic } from 'lucide-react';
 import { ActivePage } from '../types';
 
 interface NavbarProps {
@@ -15,6 +15,7 @@ export default function Navbar({ activePage, setActivePage, isDarkMode, toggleTh
   const navItems: { label: string; page: ActivePage; icon: React.ReactNode }[] = [
     { label: 'Home', page: 'home', icon: <Music className="w-4 h-4" /> },
     { label: 'AI Separator', page: 'dashboard', icon: <Sliders className="w-4 h-4" /> },
+    { label: 'AI Voice Changer', page: 'voice-changer', icon: <Mic className="w-4 h-4 text-amber-500 animate-pulse" /> },
     { label: 'AI Tools Overview', page: 'tools', icon: <Radio className="w-4 h-4" /> },
     { label: 'How It Works', page: 'workflow', icon: <Sparkles className="w-4 h-4" /> },
     { label: 'Use Cases', page: 'use-cases', icon: <Sparkles className="w-4 h-4" /> },

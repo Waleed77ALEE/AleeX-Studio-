@@ -7,6 +7,7 @@ import HowItWorks from './components/HowItWorks';
 import UseCases from './components/UseCases';
 import Testimonials from './components/Testimonials';
 import DashboardWorkspace from './components/DashboardWorkspace';
+import VoiceChanger from './components/VoiceChanger';
 import LegalModal from './components/LegalModal';
 import { ActivePage } from './types';
 
@@ -111,6 +112,12 @@ export default function App() {
               onSelectAction={() => setActivePage('dashboard')}
             />
             <Testimonials isDarkMode={isDarkMode} />
+          </div>
+        )}
+
+        {activePage === 'voice-changer' && (
+          <div className="animate-fade-in animate-duration-500">
+            <VoiceChanger isDarkMode={isDarkMode} />
           </div>
         )}
 
