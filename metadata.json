@@ -1,0 +1,6 @@
+{
+  "name": "AleeX Studio",
+  "description": "Advanced AI-powered music and audio separation platform for vocal removal, multi-stem splitting, and high-quality audio enhancement.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
