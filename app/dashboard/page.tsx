@@ -63,9 +63,9 @@ export default function DashboardPage() {
     <div className="p-8 max-w-7xl mx-auto">
       {/* Hero Section */}
       <div className="mb-12">
-        <h1 className="text-4xl font-bold text-white mb-3">Welcome to Bright Scope</h1>
+        <h1 className="text-4xl font-bold text-white mb-3">Welcome to WaleedKhanStudio</h1>
         <p className="text-lg text-slate-300">
-          Professional audio processing powered by advanced AI. Choose a tool to get started.
+          Professional audio processing by Waleed Khan Afridi. Choose a tool to get started.
         </p>
       </div>
 

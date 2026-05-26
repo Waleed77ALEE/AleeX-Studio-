@@ -7,8 +7,8 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'Bright Scope - Professional Audio Processing',
-  description: 'Advanced AI-powered audio tools for vocal removal, voice cleaning, and more',
+  title: 'WaleedKhanStudio - Professional Audio Processing Tools',
+  description: 'Advanced AI-powered audio processing tools by Waleed Khan Afridi. Vocal removal, voice cleaning, voice changing, and more.',
   generator: 'v0.app',
   icons: {
     icon: [

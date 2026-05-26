@@ -1,8 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useStore } from '@/lib/store'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 import { 
@@ -24,13 +23,36 @@ export default function DashboardLayout({
   children: React.ReactNode
 }) {
   const router = useRouter()
-  const { user, logout, sidebarOpen, setSidebarOpen } = useStore()
+  const [user, setUser] = useState<any>(null)
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    if (!user) {
-      router.push('/auth')
+    const getUser = () => {
+      const userData = localStorage.getItem('waleedkhanstudio_user')
+      if (!userData) {
+        router.push('/auth')
+      } else {
+        setUser(JSON.parse(userData))
+      }
+      setLoading(false)
     }
-  }, [user, router])
+
+    getUser()
+  }, [router])
+
+  const handleLogout = () => {
+    localStorage.removeItem('waleedkhanstudio_user')
+    router.push('/auth')
+  }
+
+  if (loading) {
+    return (
+      <div className="h-screen bg-slate-900 flex items-center justify-center">
+        <div className="text-slate-300">Loading...</div>
+      </div>
+    )
+  }
 
   if (!user) {
     return null
@@ -50,22 +72,22 @@ export default function DashboardLayout({
       description: 'Remove background noise',
     },
     {
-      id: 'voice-changer',
-      name: 'Voice Changer',
-      icon: Zap,
-      description: 'Modify voice accent and tone',
-    },
-    {
       id: 'echo-remover',
       name: 'Echo Remover',
+      icon: Zap,
+      description: 'Remove echo & reverb',
+    },
+    {
+      id: 'voice-changer',
+      name: 'Voice Changer',
       icon: Wind,
-      description: 'Remove echo and reverb',
+      description: 'Change voice tone & accent',
     },
     {
       id: 'lead-back-splitter',
       name: 'Lead/Back Splitter',
       icon: Volume2,
-      description: 'Separate lead and backing vocals',
+      description: 'Split lead & backing vocals',
     },
     {
       id: 'voice-cloner',
@@ -87,7 +109,10 @@ export default function DashboardLayout({
           {/* Header */}
           <div className="p-6 border-b border-slate-700">
             <div className="flex items-center justify-between">
-              <h1 className="text-xl font-bold text-white">Bright Scope</h1>
+              <div>
+                <h1 className="text-xl font-bold text-white">WaleedKhanStudio</h1>
+                <p className="text-xs text-slate-400 mt-1">By Waleed Khan Afridi</p>
+              </div>
               <button
                 onClick={() => setSidebarOpen(false)}
                 className="lg:hidden text-slate-400 hover:text-white"
@@ -95,7 +120,6 @@ export default function DashboardLayout({
                 <X size={20} />
               </button>
             </div>
-            <p className="text-xs text-slate-400 mt-1">Pro Audio Tools</p>
           </div>
 
           {/* Navigation */}
@@ -110,52 +134,53 @@ export default function DashboardLayout({
               </Button>
             </Link>
 
-            <Link href="/dashboard/history">
-              <Button
-                variant="ghost"
-                className="w-full justify-start text-slate-300 hover:text-white hover:bg-slate-700"
-              >
-                <History size={18} className="mr-3" />
-                History
-              </Button>
-            </Link>
-
-            <div className="py-4 px-2">
-              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">
+            <div className="pt-4">
+              <p className="px-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">
                 Tools
               </p>
-              <div className="space-y-1">
-                {tools.map((tool) => {
-                  const Icon = tool.icon
-                  return (
-                    <Link key={tool.id} href={`/tools/${tool.id}`}>
-                      <Button
-                        variant="ghost"
-                        className="w-full justify-start text-slate-300 hover:text-white hover:bg-slate-700"
-                      >
-                        <Icon size={18} className="mr-3" />
-                        {tool.name}
-                      </Button>
-                    </Link>
-                  )
-                })}
-              </div>
+              {tools.map((tool) => {
+                const Icon = tool.icon
+                return (
+                  <Link key={tool.id} href={`/tools/${tool.id}`}>
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-start text-slate-300 hover:text-white hover:bg-slate-700"
+                    >
+                      <Icon size={18} className="mr-3" />
+                      {tool.name}
+                    </Button>
+                  </Link>
+                )
+              })}
+            </div>
+
+            <div className="pt-4">
+              <p className="px-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Other
+              </p>
+              <Link href="/dashboard/history">
+                <Button
+                  variant="ghost"
+                  className="w-full justify-start text-slate-300 hover:text-white hover:bg-slate-700"
+                >
+                  <History size={18} className="mr-3" />
+                  History
+                </Button>
+              </Link>
             </div>
           </nav>
 
-          {/* Footer */}
-          <div className="p-4 border-t border-slate-700">
-            <div className="mb-4">
-              <p className="text-xs text-slate-400 mb-2">User</p>
-              <p className="text-sm font-medium text-white truncate">{user.name}</p>
-              <p className="text-xs text-slate-500 truncate">{user.email}</p>
+          {/* User Info & Logout */}
+          <div className="p-4 border-t border-slate-700 space-y-2">
+            <div className="px-3 py-2">
+              <p className="text-xs text-slate-400">Signed in as</p>
+              <p className="text-sm font-semibold text-white truncate">{user.email}</p>
+              <p className="text-xs text-slate-400">{user.firstName} {user.lastName}</p>
             </div>
             <Button
-              onClick={() => {
-                logout()
-                router.push('/auth')
-              }}
-              className="w-full justify-start bg-slate-700 hover:bg-slate-600 text-slate-300 hover:text-white"
+              onClick={handleLogout}
+              variant="ghost"
+              className="w-full justify-start text-slate-300 hover:text-red-400 hover:bg-slate-700"
             >
               <LogOut size={18} className="mr-3" />
               Sign Out
@@ -166,35 +191,24 @@ export default function DashboardLayout({
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden">
-        {/* Top Bar */}
+        {/* Header */}
         <header className="bg-slate-800 border-b border-slate-700 px-6 py-4 flex items-center justify-between">
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="lg:hidden text-slate-400 hover:text-white"
+            className="lg:hidden text-slate-300 hover:text-white"
           >
-            {sidebarOpen ? <X size={24} /> : <Menu size={24} />}
+            <Menu size={24} />
           </button>
-          <div className="hidden lg:block text-slate-400 text-sm">
-            Pro Account • Unlimited Processing
-          </div>
-          <div className="text-slate-400 text-sm">
-            {new Date().toLocaleDateString()}
+          <div className="text-slate-300 text-sm">
+            Welcome to WaleedKhanStudio Pro
           </div>
         </header>
 
-        {/* Content Area */}
-        <main className="flex-1 overflow-y-auto">
+        {/* Content */}
+        <main className="flex-1 overflow-auto">
           {children}
         </main>
       </div>
-
-      {/* Mobile Overlay */}
-      {sidebarOpen && (
-        <div
-          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
-          onClick={() => setSidebarOpen(false)}
-        />
-      )}
     </div>
   )
 }
